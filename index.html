@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ebook Library • White & Blue</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📘</div>
+      <div>
+        <div class="brand-title">Ebook Library</div>
+        <div class="brand-sub">Preview PDFs • Upload your own</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Search books…" autocomplete="off" />
+        <button id="clearSearch" class="icon-btn" title="Clear">
+          ✕
+        </button>
+      </div>
+
+      <label class="btn primary" for="uploadInput" role="button">
+        <span>Upload PDF</span>
+        <input id="uploadInput" type="file" accept="application/pdf" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="panel">
+        <h2 class="panel-title">Your Library</h2>
+        <div class="meta">
+          <div class="meta-row">
+            <span class="pill" id="countPill">—</span>
+            <span class="muted">stored on this device/browser</span>
+          </div>
+          <div class="meta-row">
+            <span class="muted">Tip:</span>
+            <span class="muted">Click a book to preview.</span>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="filter-group">
+            <label class="checkbox">
+              <input id="onlyWebBooks" type="checkbox" />
+              <span>Show built-in PDFs</span>
+            </label>
+            <label class="checkbox">
+              <input id="onlyUploadedBooks" type="checkbox" />
+              <span>Show uploaded PDFs</span>
+            </label>
+          </div>
+          <div class="filter-group">
+            <label class="radio">
+              <input name="sort" value="name" type="radio" checked />
+              <span>Name (A–Z)</span>
+            </label>
+            <label class="radio">
+              <input name="sort" value="date" type="radio" />
+              <span>Date uploaded</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="upload-hint">
+          <div class="hint-title">Uploads</div>
+          <div class="hint-text">
+            Uploaded PDFs are saved in <b>localStorage</b> (as a Blob-backed data URL). This keeps them
+            on your browser for this site.
+          </div>
+          <button id="clearUploads" class="btn danger small" type="button">Clear Uploaded PDFs</button>
+        </div>
+      </div>
+
+      <div class="panel panel-small">
+        <h3 class="panel-title">How it works</h3>
+        <ol class="how">
+          <li>Built-in PDFs are loaded from <code>/books</code>.</li>
+          <li>You can upload additional PDFs via the file picker.</li>
+          <li>The preview uses an embedded PDF viewer.</li>
+        </ol>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="grid-header">
+        <div>
+          <div class="content-title">Browse</div>
+          <div class="content-sub">Fast, clean, and responsive.</div>
+        </div>
+        <div class="grid-stats">
+          <span class="stat" id="filteredCount">0 results</span>
+        </div>
+      </div>
+
+      <div id="bookGrid" class="grid" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty">
+        <div class="empty-hero">🗂️</div>
+        <div class="empty-title">No books found</div>
+        <div class="empty-text">Try clearing filters or uploading a PDF.</div>
+      </div>
+
+      <div class="footer-note">
+        <span class="muted">Theme: White & Blue • Built with HTML/CSS/JS only.</span>
+      </div>
+    </section>
+
+    <section class="viewer" aria-label="PDF Preview">
+      <div class="viewer-top">
+        <div class="viewer-title">
+          <div class="viewer-badge">Preview</div>
+          <div>
+            <div class="viewer-name" id="viewerName">Select a book</div>
+            <div class="viewer-meta" id="viewerMeta">—</div>
+          </div>
+        </div>
+        <div class="viewer-actions">
+          <button id="openNewTab" class="btn small" type="button" disabled>Open</button>
+          <button id="downloadBtn" class="btn small" type="button" disabled>Download</button>
+        </div>
+      </div>
+
+      <div class="viewer-body">
+        <iframe id="pdfFrame" title="PDF preview" src="" loading="lazy"></iframe>
+        <div id="viewerOverlay" class="viewer-overlay">
+          <div class="overlay-card">
+            <div class="overlay-icon">🔎</div>
+            <div class="overlay-title">Choose a PDF to preview</div>
+            <div class="overlay-text">Your selection will appear here instantly.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-bottom">
+        <div class="viewer-footer-muted muted">Works best on modern browsers.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
